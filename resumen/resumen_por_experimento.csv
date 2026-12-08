@@ -1,0 +1,7 @@
+experimento,semillas_completas,media_M,mediana_M,dif_media_vs_baseline_M,gana_al_baseline,wilcoxon_p
+baseline,10,494.12,493.7,,,
+lineal,9,489.36,489.9,-4.89,0/9,0.0039
+escalon,10,503.39,503.76,9.27,9/10,0.0039
+tasa,9,492.01,492.63,-2.24,1/9,0.0078
+exp,10,487.8,488.23,-6.32,0/10,0.002
+log,10,490.83,490.61,-3.29,1/10,0.0098

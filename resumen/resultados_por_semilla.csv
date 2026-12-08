@@ -1,0 +1,61 @@
+experimento,semilla,ganancia_maxima_M,envios,auc_202106,estado,fuente,dif_vs_baseline_M
+baseline,100267,504.3277,12591.0,0.9305,completa,resultados/01_baseline/BFN_100267,0.0
+baseline,100613,492.9907,14300.0,0.9299,completa,resultados/01_baseline/BFN_100613,0.0
+baseline,101611,492.8517,11719.0,0.9296,completa,resultados/01_baseline/BFN_101611,0.0
+baseline,102481,484.9781,11517.0,0.9304,completa,resultados/01_baseline/BFN_102481,0.0
+baseline,103651,495.799,12075.0,0.9305,completa,resultados/01_baseline/BFN_103651,0.0
+baseline,355049,504.1583,12357.0,0.9303,completa,resultados/01_baseline/BFN_355049,0.0
+baseline,571369,498.766,11639.0,0.9303,completa,resultados/01_baseline/BFN_571369,0.0
+baseline,655531,486.2559,12045.0,0.9295,completa,resultados/01_baseline/BFN_655531,0.0
+baseline,700103,494.4083,13937.0,0.9287,completa,resultados/01_baseline/BFN_700103,0.0
+baseline,849571,486.6251,12367.0,0.9295,completa,resultados/01_baseline/BFN_849571,0.0
+escalon,100267,511.0195,11411.0,0.9309,completa,resultados/03_escalon/ESC_100267,6.6918
+escalon,100613,503.8354,12630.0,0.9303,completa,resultados/03_escalon/ESC_100613,10.8448
+escalon,101611,506.2313,11659.0,0.9302,completa,resultados/03_escalon/ESC_101611,13.3797
+escalon,102481,498.2157,11910.0,0.931,completa,resultados/03_escalon/ESC_102481,13.2376
+escalon,103651,497.8086,13848.0,0.9308,completa,resultados/03_escalon/ESC_103651,2.0095
+escalon,355049,503.6774,11463.0,0.9307,completa,resultados/03_escalon/ESC_355049,-0.4809
+escalon,571369,508.4373,11922.0,0.9308,completa,resultados/03_escalon/ESC_571369,9.6713
+escalon,655531,494.1962,12580.0,0.9302,completa,resultados/03_escalon/ESC_655531,7.9402
+escalon,700103,507.1989,12400.0,0.9297,completa,resultados/03_escalon/ESC_700103,12.7906
+escalon,849571,503.2469,13213.0,0.9302,completa,resultados/03_escalon/ESC_849571,16.6218
+exp,100267,498.8895,12662.0,0.9302,completa (resumen consolidado; faltan carpetas por semilla),resultados/06_exp_log_nicolas/resumen_consolidado_EXP_LOG.csv,-5.4382
+exp,100613,485.464,14749.0,0.9296,completa (resumen consolidado; faltan carpetas por semilla),resultados/06_exp_log_nicolas/resumen_consolidado_EXP_LOG.csv,-7.5266
+exp,101611,490.2812,11684.0,0.9295,completa (resumen consolidado; faltan carpetas por semilla),resultados/06_exp_log_nicolas/resumen_consolidado_EXP_LOG.csv,-2.5705
+exp,102481,482.917,13823.0,0.9301,completa (resumen consolidado; faltan carpetas por semilla),resultados/06_exp_log_nicolas/resumen_consolidado_EXP_LOG.csv,-2.0612
+exp,103651,487.7902,13358.0,0.9303,completa (resumen consolidado; faltan carpetas por semilla),resultados/06_exp_log_nicolas/resumen_consolidado_EXP_LOG.csv,-8.0089
+exp,355049,494.2316,12410.0,0.9301,completa (resumen consolidado; faltan carpetas por semilla),resultados/06_exp_log_nicolas/resumen_consolidado_EXP_LOG.csv,-9.9267
+exp,571369,489.9077,11158.0,0.9299,completa (resumen consolidado; faltan carpetas por semilla),resultados/06_exp_log_nicolas/resumen_consolidado_EXP_LOG.csv,-8.8582
+exp,655531,480.2115,13700.0,0.9291,completa (resumen consolidado; faltan carpetas por semilla),resultados/06_exp_log_nicolas/resumen_consolidado_EXP_LOG.csv,-6.0444
+exp,700103,488.6751,11307.0,0.9283,completa (resumen consolidado; faltan carpetas por semilla),resultados/06_exp_log_nicolas/resumen_consolidado_EXP_LOG.csv,-5.7332
+exp,849571,479.6427,13004.0,0.9292,completa (resumen consolidado; faltan carpetas por semilla),resultados/06_exp_log_nicolas/resumen_consolidado_EXP_LOG.csv,-6.9823
+lineal,100267,503.2647,12604.0,0.9303,completa,resultados/02_lineal/LIN_100267,-1.063
+lineal,100613,489.8957,14395.0,0.9297,completa,resultados/02_lineal/LIN_100613,-3.0949
+lineal,101611,,,,incompleta (sin resumen.csv),resultados/02_lineal/LIN_101611,
+lineal,102481,480.0237,11539.0,0.9302,completa,resultados/02_lineal/LIN_102481,-4.9545
+lineal,103651,488.0573,13193.0,0.9304,completa,resultados/02_lineal/LIN_103651,-7.7417
+lineal,355049,492.8988,12765.0,0.93,completa,resultados/02_lineal/LIN_355049,-11.2596
+lineal,571369,492.0398,11630.0,0.9302,completa,resultados/02_lineal/LIN_571369,-6.7261
+lineal,655531,482.1113,12070.0,0.9292,completa,resultados/02_lineal/LIN_655531,-4.1446
+lineal,700103,492.2064,14327.0,0.9285,completa,resultados/02_lineal/LIN_700103,-2.2019
+lineal,849571,483.768,12444.0,0.9293,completa,resultados/02_lineal/LIN_849571,-2.8571
+log,100267,503.78,12568.0,0.9304,completa (resumen consolidado; faltan carpetas por semilla),resultados/06_exp_log_nicolas/resumen_consolidado_EXP_LOG.csv,-0.5477
+log,100613,489.714,14690.0,0.9298,completa (resumen consolidado; faltan carpetas por semilla),resultados/06_exp_log_nicolas/resumen_consolidado_EXP_LOG.csv,-3.2766
+log,101611,490.8939,12101.0,0.9295,completa (resumen consolidado; faltan carpetas por semilla),resultados/06_exp_log_nicolas/resumen_consolidado_EXP_LOG.csv,-1.9577
+log,102481,484.4178,13192.0,0.9304,completa (resumen consolidado; faltan carpetas por semilla),resultados/06_exp_log_nicolas/resumen_consolidado_EXP_LOG.csv,-0.5603
+log,103651,490.3327,12728.0,0.9305,completa (resumen consolidado; faltan carpetas por semilla),resultados/06_exp_log_nicolas/resumen_consolidado_EXP_LOG.csv,-5.4663
+log,355049,496.9191,12704.0,0.9301,completa (resumen consolidado; faltan carpetas por semilla),resultados/06_exp_log_nicolas/resumen_consolidado_EXP_LOG.csv,-7.2392
+log,571369,492.4013,11232.0,0.9302,completa (resumen consolidado; faltan carpetas por semilla),resultados/06_exp_log_nicolas/resumen_consolidado_EXP_LOG.csv,-6.3646
+log,655531,481.5901,11919.0,0.9293,completa (resumen consolidado; faltan carpetas por semilla),resultados/06_exp_log_nicolas/resumen_consolidado_EXP_LOG.csv,-4.6658
+log,700103,490.8953,14490.0,0.9287,completa (resumen consolidado; faltan carpetas por semilla),resultados/06_exp_log_nicolas/resumen_consolidado_EXP_LOG.csv,-3.513
+log,849571,487.365,12075.0,0.9297,completa (resumen consolidado; faltan carpetas por semilla),resultados/06_exp_log_nicolas/resumen_consolidado_EXP_LOG.csv,0.7399
+tasa,100267,504.0075,13288.0,0.9303,completa,resultados/04_tasa/TAS_100267,-0.3202
+tasa,100613,,,,incompleta (sin resumen.csv),resultados/04_tasa/TAS_100613,
+tasa,101611,492.3858,11636.0,0.9297,completa,resultados/04_tasa/TAS_101611,-0.4659
+tasa,102481,485.027,11856.0,0.9302,completa,resultados/04_tasa/TAS_102481,0.0489
+tasa,103651,492.8243,12315.0,0.9305,completa,resultados/04_tasa/TAS_103651,-2.9747
+tasa,355049,497.5769,12640.0,0.9301,completa,resultados/04_tasa/TAS_355049,-6.5814
+tasa,571369,495.8888,11447.0,0.9302,completa,resultados/04_tasa/TAS_571369,-2.8771
+tasa,655531,482.9785,12742.0,0.9294,completa,resultados/04_tasa/TAS_655531,-3.2774
+tasa,700103,492.6326,11335.0,0.9287,completa,resultados/04_tasa/TAS_700103,-1.7758
+tasa,849571,484.727,13098.0,0.9295,completa,resultados/04_tasa/TAS_849571,-1.8981
