@@ -1,0 +1,83 @@
+0a1,12
+> # BF_TASA.R -- EXPERIMENTO "TASA DE BAJAS" (Grupo A, ponderacion temporal del entrenamiento).
+> # Es BF_NUEVO.R sin cambios de metodo salvo UNO: las filas de entrenamiento llevan un peso segun la
+> # tasa de bajas de su mes, (BAJA+1 + BAJA+2) / clientes, calculada con los meses de PARAM$train.
+> #   etapa "proporcional" (por defecto): peso del mes = tasa
+> #   etapa "amplificada" (TASA_ETAPA=amplificada): peso del mes = tasa^k, con k tal que el mes mas pesado
+> #        pese ~22,6 veces el menos pesado, como la exponencial invertida del Grupo B (0,5^(27/6)).
+> # Los pesos se reescalan a promedio 1 sobre las filas que entran a cada entrenamiento y se aplican en la
+> # busqueda (BO) y en el entrenamiento final. La validacion (fold 2) y el future (202106) van SIN pesos.
+> # Los bloques nuevos estan marcados con [EXPERIMENTO TASA]. No consumen numeros al azar ni agregan
+> # columnas a dataset_train, asi que particion, undersampling y semillas quedan identicos al baseline.
+> #
+> # --- encabezado original de BF_NUEVO.R ---
+400a413,453
+> #### ---- [EXPERIMENTO TASA] peso de cada mes segun su tasa de bajas ----
+> # Se calcula sobre TODAS las filas de los meses de entrenamiento (antes de particionar y del undersampling),
+> # solo con etiquetas de PARAM$train: no se usa nada del future. No agrega columnas a dataset_train
+> # (si las agregara entrarian en campos_buenos como variables) y no usa numeros al azar.
+> TASA_ETAPA <- Sys.getenv("TASA_ETAPA", "proporcional")
+> stopifnot(TASA_ETAPA %in% c("proporcional", "amplificada"))
+> # Proteccion: la busqueda reutiliza cualquier BO_log*.txt de la carpeta de la corrida (cambio operativo de
+> # BF_NUEVO). Si el experimento cayera en la carpeta del baseline (BFN_) o de la lineal (LIN_), usaria AUC
+> # medidas SIN estos pesos. Por eso se exige una carpeta propia: TAS_ (proporcional) o TAA_ (amplificada).
+> prefijo_esperado <- if (TASA_ETAPA == "proporcional") "TAS_" else "TAA_"
+> if (!startsWith(PARAM$experimento, prefijo_esperado))
+>   stop("[EXPERIMENTO TASA] la carpeta de la corrida es '", PARAM$experimento, "' y para la etapa ",
+>        TASA_ETAPA, " tiene que empezar con ", prefijo_esperado)
+> tb_tasa <- dataset_train[, list(
+>   clientes = .N,
+>   bajas = sum(clase_ternaria %in% c("BAJA+1", "BAJA+2"))
+> ), by = foto_mes][order(foto_mes)]
+> tb_tasa[, tasa_pct := 100 * bajas / clientes]
+> stopifnot(nrow(tb_tasa) == length(unique(PARAM$train)), all(tb_tasa$bajas > 0))
+> ratio_droga_b <- 0.5^(-(nrow(tb_tasa) - 1) / 6)
+> k_tasa <- if (TASA_ETAPA == "amplificada") log(ratio_droga_b) / log(max(tb_tasa$tasa_pct) / min(tb_tasa$tasa_pct)) else 1
+> tb_tasa[, peso_mes := tasa_pct^k_tasa]
+> tb_tasa[, peso_mes_norm := peso_mes / weighted.mean(peso_mes, clientes)]
+> cat("[EXPERIMENTO TASA] etapa:", TASA_ETAPA, "| k =", round(k_tasa, 4), "\n")
+> print(tb_tasa[, list(foto_mes, clientes, bajas, tasa_pct = round(tasa_pct, 3), peso_mes_norm = round(peso_mes_norm, 3))])
+> fwrite(tb_tasa, "tasa_por_mes.csv")
+> 
+> calcular_pesos_tasa <- function(meses_fila) {
+>   w <- tb_tasa$peso_mes[match(meses_fila, tb_tasa$foto_mes)]
+>   if (anyNA(w)) stop("Hay meses sin peso: ", paste(unique(meses_fila[is.na(w)]), collapse = ", "))
+>   w / mean(w)                                    # promedio 1 sobre las filas que entrenan
+> }
+> resumir_pesos <- function(meses_fila, w, archivo) {
+>   tb <- data.table(foto_mes = meses_fila, peso = w)[, list(filas = .N, peso = round(mean(peso), 4)), by = foto_mes][order(foto_mes)]
+>   fwrite(tb, archivo)
+>   ess <- sum(w)^2 / sum(w^2) / length(w)
+>   cat("[EXPERIMENTO TASA]", archivo, "| promedio", round(mean(w), 4), "| ESS", round(100 * ess, 1), "%\n")
+>   print(tb)
+> }
+> bitacora("Pesos por tasa de bajas")
+> 
+614a668,672
+> # [EXPERIMENTO TASA] pesos de las filas que entrenan en la busqueda (fold 1 despues del undersampling).
+> # La validacion (fold 2) NO lleva pesos: la AUC de la BO se mide igual que en el baseline.
+> pesos_bo <- calcular_pesos_tasa(dataset_train[training == 1L, foto_mes])
+> resumir_pesos(dataset_train[training == 1L, foto_mes], pesos_bo, "pesos_por_mes_busqueda.csv")
+> 
+617a676
+>   weight = pesos_bo,
+736a796,800
+> # [EXPERIMENTO TASA] pesos de las filas del entrenamiento final (despues del undersampling).
+> # El future (202106) se predice y se mide sin pesos, igual que en el baseline.
+> pesos_final <- calcular_pesos_tasa(dataset_train_sample[, foto_mes])
+> resumir_pesos(dataset_train_sample[, foto_mes], pesos_final, "pesos_por_mes_final.csv")
+> 
+739c803,804
+<   label= dataset_train_sample[, clase01]
+---
+>   label= dataset_train_sample[, clase01],
+>   weight= pesos_final
+830c895
+< cat("\n================ BASELINE: train 202103+202104, test 202106 ================\n")
+---
+> cat("\n================ EXPERIMENTO TASA (", TASA_ETAPA, "): train 201901-202104, test 202106 ================\n")
+862c927,928
+<   ganancia_maxima = ganancia_max, envios_en_el_maximo = envios_max), "resumen.csv")
+---
+>   ganancia_maxima = ganancia_max, envios_en_el_maximo = envios_max,
+>   experimento = "tasa", etapa = TASA_ETAPA, k_tasa = k_tasa), "resumen.csv")

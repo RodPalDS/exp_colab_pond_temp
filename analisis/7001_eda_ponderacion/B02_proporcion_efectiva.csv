@@ -1,0 +1,10 @@
+esquema,B2_efectiva_pct | sin undersampling,"B2_efectiva_pct | undersampling 0,1",positivos_efectiva_pct | sin undersampling,"positivos_efectiva_pct | undersampling 0,1"
+escalonado,0.445,4.126,0.874,8.106
+exp_vm12,0.452,4.184,0.883,8.179
+exp_vm3,0.526,4.824,1.006,9.221
+exp_vm6,0.473,4.371,0.915,8.454
+lineal,0.442,4.104,0.864,8.016
+placebo_invertido,0.474,4.371,0.951,8.76
+placebo_mezclado,0.44,4.077,0.868,8.052
+uniforme,0.444,4.115,0.879,8.143
+"(mes de test, sin undersampling)",0.669,,1.202,

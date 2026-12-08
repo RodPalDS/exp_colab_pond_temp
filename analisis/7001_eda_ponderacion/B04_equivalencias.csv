@@ -1,0 +1,9 @@
+esquema,meses_equivalentes,ventana_control,desde,submuestra_equivalente
+uniforme,28.0,últimos 28 meses,201901,1.0
+escalonado,20.0,últimos 20 meses,201909,0.735
+lineal,14.5,últimos 14 meses,202003,0.545
+exp_vm3,4.8,últimos 5 meses,202012,0.191
+exp_vm6,8.8,últimos 9 meses,202008,0.337
+exp_vm12,14.3,últimos 14 meses,202003,0.531
+placebo_mezclado,8.8,últimos 9 meses,202008,0.315
+placebo_invertido,8.8,últimos 9 meses,202008,0.291

@@ -1,0 +1,8 @@
+mes,distancia,tipo,psi_no_montos,tasa_B2_pct,residuo_montos_pct,auc_adv_sin_montos
+202006,12,"mismo mes, año(s) anterior(es)",0.0191,0.399,-9.2372,1.0
+201906,24,"mismo mes, año(s) anterior(es)",0.0237,0.459,0.3601,1.0
+202101,5,reciente,0.0022,0.527,-8.7917,0.8719
+202102,4,reciente,0.0014,0.629,5.9289,0.8682
+202103,3,reciente,0.0017,0.589,0.4889,0.8537
+202104,2,reciente,0.0006,0.698,5.793,0.8256
+202106,0,MES DE TEST,0.0,0.669,2.6232,0.5

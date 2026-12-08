@@ -1,0 +1,9 @@
+,% del peso en meses con anomalías
+uniforme,25.0
+escalonado,25.0
+lineal,21.9
+exp_vm3,15.0
+exp_vm6,19.7
+exp_vm12,22.3
+placebo_mezclado,20.5
+placebo_invertido,28.4
