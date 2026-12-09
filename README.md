@@ -1,10 +1,10 @@
 # DMEyF 2026 · Experimentos colaborativos · Grupo A
 
-Ponderación temporal del entrenamiento (Rodrigo Palpa y Nicolás Baranek).
+Ponderación temporal del entrenamiento. Integrantes: Rodrigo Palpa y Nicolás Baranek.
 Datos: `competencia_02`, entrenamiento 201901–202104, prueba **202106**. LightGBM, ensamble de 10 modelos por semilla primigenia.
 Ganancia: +1.072.500 por BAJA+2 contactado, −27.500 por cualquier otro contacto; máximo de la curva suavizada (media móvil de 1.001).
 
-Este repositorio junta en un solo lugar lo que estaba repartido en dos cuentas de Google Cloud (cuenta 1 y cuenta 2) más lo que entregó Nicolás.
+Este repositorio junta en un solo lugar todo lo que corrimos, que estaba repartido entre varias cuentas de Google Cloud.
 
 ## Resultados (ganancia máxima en 202106, millones)
 
@@ -14,10 +14,10 @@ Este repositorio junta en un solo lugar lo que estaba repartido en dos cuentas d
 | Lineal (1 → 5) | `resultados/02_lineal` | 9 | 489,36 | 489,90 | −4,89 | 0/9 | 0,004 |
 | Escalón 202010 (0,16) | `resultados/03_escalon` | 10 | 503,39 | 503,76 | **+9,27** | **9/10** | 0,004 |
 | Tasa proporcional | `resultados/04_tasa` | 9 | 492,01 | 492,63 | −2,24 | 1/9 | 0,008 |
-| Exponencial (Nicolás) | `resultados/06_exp_log_nicolas` | 10* | 487,80 | 488,23 | −6,32 | 0/10 | 0,002 |
-| Logarítmica (Nicolás) | `resultados/06_exp_log_nicolas` | 10* | 490,83 | 490,61 | −3,29 | 1/10 | 0,010 |
+| Exponencial | `resultados/06_exp_log_nicolas` | 10* | 487,80 | 488,23 | −6,32 | 0/10 | 0,002 |
+| Logarítmica | `resultados/06_exp_log_nicolas` | 10* | 490,83 | 490,61 | −3,29 | 1/10 | 0,010 |
 
-\* EXP y LOG salen de los `resumen.csv` originales de Nicolás (`resultados/06_exp_log_nicolas/EXP` y `LOG`).
+\* EXP y LOG salen de sus `resumen.csv` originales (`resultados/06_exp_log_nicolas/EXP` y `LOG`).
 Wilcoxon bilateral exacto sobre las diferencias pareadas por semilla contra el baseline, sin corrección por comparaciones múltiples.
 Detalle por semilla: `resumen/resultados_por_semilla.csv`. Totales: `resumen/resumen_por_experimento.csv`.
 
@@ -25,14 +25,14 @@ Semillas: 100267, 355049, 571369, 103651, 700103, 100613, 101611, 849571, 655531
 
 ## Informe
 
-`ponderacion_temporal_grupoA.ipynb` es el resumen de todo el trabajo: hipótesis, diagnóstico, escalón, resultados y ablación. Se ejecuta desde la raíz del repositorio, lee todos sus números de `resultados/` y guarda los gráficos en `figuras/`.
+`ponderacion_temporal_grupoA.ipynb` es el resumen de todo nuestro trabajo: hipótesis, diagnóstico, escalón, resultados y ablación. Se ejecuta desde la raíz del repositorio, lee todos sus números de `resultados/` y guarda los gráficos en `figuras/`.
 
 ## Estructura
 
 ```
 ponderacion_temporal_grupoA.ipynb   informe del grupo (lee de resultados/)
 figuras/                     gráficos que genera el notebook
-analisis/                    EDA, diagnóstico y análisis previos de Rodrigo (7001–7008, ver su README)
+analisis/                    EDA, diagnóstico y análisis previos (7001–7008, ver su README)
 codigo/                      scripts R, configs y lanzadores (unión de las dos cuentas)
   versiones_anteriores/      7005_ablacion.R de la cuenta 1 (antes de agregar SIN_ROTAS y GRUPO)
 resultados/
@@ -64,28 +64,28 @@ Ganancias de los ensambles: `resumen/ablacion_ensambles.csv`. Los grupos de vari
 
 En 202104 y 202105, el escalón y la exponencial invertida pierden contra el baseline en 4 de 5 semillas (pipeline corto). La ventaja que muestran en 202106 no se repite fuera de junio. Detalle en el notebook, sección "6 bis".
 
-## Corridas incompletas (se dejan como evidencia y no se cuentan)
+## Corridas incompletas (las dejamos como evidencia y no las contamos)
 
 - `02_lineal/LIN_101611`: cortada en el entrenamiento final (iteración 6 de 10), sin `resumen.csv`.
 - `04_tasa/TAS_100613`: cortada en el entrenamiento final (iteración 9 de 10), sin `resumen.csv`.
 
-## Qué se ordenó al juntar las dos cuentas
+## Qué ordenamos al juntar las cuentas
 
-- El código repetido en ambas cuentas era idéntico y quedó una sola vez. `7005_ablacion.R` era distinto: quedó la versión de la cuenta 2, la más nueva, y la anterior va en `codigo/versiones_anteriores/`.
-- `ABL_202106_backup` era una copia idéntica de `ABL_202106` y no se incluyó.
-- Escalón y tasa estaban repartidos entre las dos cuentas (6 + 4 semillas) y no había semillas repetidas.
+- El código repetido entre cuentas era idéntico y quedó una sola vez. `7005_ablacion.R` era distinto: quedó la versión de la cuenta 2, la más nueva, y la anterior va en `codigo/versiones_anteriores/`.
+- `ABL_202106_backup` era una copia idéntica de `ABL_202106` y no la incluimos.
+- Escalón y tasa estaban repartidos entre dos cuentas (6 + 4 semillas) y no había semillas repetidas.
 
-## EXP y LOG (Nicolás)
+## EXP y LOG
 
-`resultados/06_exp_log_nicolas/` tiene la entrega completa de Nicolás, sin los archivos pesados:
+`resultados/06_exp_log_nicolas/` tiene todo lo de los esquemas exponencial y logarítmico, sin los archivos pesados:
 
 - `EXP/EXP_<semilla>` y `LOG/LOG_<semilla>`: una carpeta por semilla igual que el resto (resumen, curva, BO_log, config, R ejecutado, logs, pesos, importancia).
-- `EXP/` y `LOG/` también traen su informe integral, `analisis/`, `figuras/`, `reproducir_analisis/` y el manifiesto. `EXP/historico_nickybaranek` guarda los archivos de la cuenta anterior que cambiaron.
+- `EXP/` y `LOG/` también traen su informe integral, `analisis/`, `figuras/`, `reproducir_analisis/` y el manifiesto. `EXP/historico_nickybaranek` guarda los archivos de una cuenta anterior que cambiaron al migrar las corridas.
 - `Anexos/`: cuadros, figuras, código con diffs y `recalcular_cuadros.py`.
 - `resumen_consolidado_EXP_LOG.csv`, el informe PDF y las curvas promedio.
-- `codigo_preparado_v2/`: la versión previa del código, del 26/11 (no es la que corrió).
+- `codigo_preparado_v2/`: la versión previa del código, del 26/11 (no es la que corrimos).
 
-**No se incluyen** las probabilidades y los checkpoints (`.rds`, unos 420 MB), los `curva_verificada_*.csv.gz` (repiten `curva_ganancia.csv`) ni los `Rplots.pdf`. Están en los zips originales de Nicolás. Por eso `SHA256SUMS` y `MANIFIESTO.json` listan archivos que acá no están.
+**No incluimos** las probabilidades y los checkpoints (`.rds`, unos 420 MB), los `curva_verificada_*.csv.gz` (repiten `curva_ganancia.csv`) ni los `Rplots.pdf`. Los conservamos fuera del repositorio. Por eso `SHA256SUMS` y `MANIFIESTO.json` listan archivos que acá no están.
 
 ## Observación
 
