@@ -1,0 +1,72 @@
+fecha	memLibre	mensaje
+20261122.150529	99.3	Dataset lectura
+20261122.150540	99.3	Data Quality
+20261122.150540	99.3	Feature Engineering Historico START
+20261122.150641	90.3	Feature Engineering Historico END
+20261122.150700	74.9	Training meses
+20261122.150700	74.9	Bayesian Optimization semillas
+20261122.150703	71	dtrain creado
+20261122.150715	70.2	validate_matrix creada
+20261122.150715	70.2	Bayesian Optimization configured
+20261122.150715	70.2	Bayesian Optimization START
+20261122.153751	72.5	Bayesian Optimization  iter= 1
+20261122.160815	72.7	Bayesian Optimization  iter= 2
+20261122.162331	72.6	Bayesian Optimization  iter= 3
+20261122.163633	72.3	Bayesian Optimization  iter= 4
+20261122.175826	70.2	Bayesian Optimization  iter= 5
+20261122.185705	70.5	Bayesian Optimization  iter= 6
+20261122.190955	70.6	Bayesian Optimization  iter= 7
+20261124.082044	104.4	Dataset lectura
+20261124.082054	102.4	Data Quality
+20261124.082054	102.4	Feature Engineering Historico START
+20261124.082210	91.6	Feature Engineering Historico END
+20261124.082244	72.3	Training meses
+20261124.082244	72.3	Bayesian Optimization semillas
+20261124.082248	68.4	dtrain creado
+20261124.082259	68	validate_matrix creada
+20261124.082259	68	Bayesian Optimization configured
+20261124.082300	68	Bayesian Optimization START
+20261124.082300	68	Bayesian Optimization  iter= 1 (reutilizada)
+20261124.082300	68	Bayesian Optimization  iter= 2 (reutilizada)
+20261124.082300	68	Bayesian Optimization  iter= 3 (reutilizada)
+20261124.082301	68	Bayesian Optimization  iter= 4 (reutilizada)
+20261124.082301	68	Bayesian Optimization  iter= 5 (reutilizada)
+20261124.082301	68	Bayesian Optimization  iter= 6 (reutilizada)
+20261124.082301	68	Bayesian Optimization  iter= 7 (reutilizada)
+20261124.091931	73.7	Bayesian Optimization  iter= 8
+20261124.104611	73	Bayesian Optimization  iter= 9
+20261124.114520	71.7	Bayesian Optimization  iter= 10
+20261124.125712	71	Bayesian Optimization  iter= 11
+20261124.130617	71.3	Bayesian Optimization  iter= 12
+20261124.130618	71.5	Bayesian Optimization END
+20261124.130619	79.9	Final Training housekeeping
+20261124.130619	79.9	Final Training semillas
+20261124.130620	79.9	Final Training START
+20261124.142555	81.6	Final Training  iter= 1
+20261124.154439	81.6	Final Training  iter= 2
+20261124.170343	81.6	Final Training  iter= 3
+20261124.182149	81.7	Final Training  iter= 4
+20261124.194011	81.6	Final Training  iter= 5
+20261124.212352	109.5	Dataset lectura
+20261124.212402	108.8	Data Quality
+20261124.212402	108.8	Feature Engineering Historico START
+20261124.212507	98.6	Feature Engineering Historico END
+20261124.212528	83.2	Training meses
+20261124.212528	83.2	Bayesian Optimization REUTILIZADA
+20261124.212529	89.2	Final Training housekeeping
+20261124.212529	89.2	Final Training semillas
+20261124.212529	89.2	Final Training START
+20261124.224433	88.1	Final Training  iter= 1
+20261125.000244	88.1	Final Training  iter= 2
+20261125.012122	88.1	Final Training  iter= 3
+20261125.023918	88	Final Training  iter= 4
+20261125.035737	87.8	Final Training  iter= 5
+20261125.051500	88.1	Final Training  iter= 6
+20261125.063242	88.1	Final Training  iter= 7
+20261125.075014	88.1	Final Training  iter= 8
+20261125.090819	87.8	Final Training  iter= 9
+20261125.102845	88.1	Final Training  iter= 10
+20261125.102846	88.1	Final Training END
+20261125.102847	88.1	Final Training Resultados Reportar
+20261125.102847	88.1	Final Training Resultados Cortes
+20261125.102848	88.1	Fin

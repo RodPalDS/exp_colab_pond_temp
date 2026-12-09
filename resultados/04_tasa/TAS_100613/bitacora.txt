@@ -1,0 +1,54 @@
+fecha	memLibre	mensaje
+20261128.024049	111.4	Dataset lectura
+20261128.024100	108	Data Quality
+20261128.024100	108	Feature Engineering Historico START
+20261128.024203	98.5	Feature Engineering Historico END
+20261128.024216	84.2	Pesos por tasa de bajas
+20261128.024225	80.2	Training meses
+20261128.024225	80.2	Bayesian Optimization semillas
+20261128.024231	76.2	dtrain creado
+20261128.024252	78.6	validate_matrix creada
+20261128.024252	78.6	Bayesian Optimization configured
+20261128.024252	78.6	Bayesian Optimization START
+20261128.032325	80.8	Bayesian Optimization  iter= 1
+20261128.035702	80.8	Bayesian Optimization  iter= 2
+20261128.054103	79.2	Bayesian Optimization  iter= 3
+20261128.064254	79.2	Bayesian Optimization  iter= 4
+20261128.075248	78.7	Bayesian Optimization  iter= 5
+20261128.094152	77	Bayesian Optimization  iter= 6
+20261128.103635	77	Bayesian Optimization  iter= 7
+20261128.112254	77	Bayesian Optimization  iter= 8
+20261128.115437	77	Bayesian Optimization  iter= 9
+20261128.124828	75.4	Bayesian Optimization  iter= 10
+20261128.134856	75.6	Bayesian Optimization  iter= 11
+20261128.135550	75.8	Bayesian Optimization  iter= 12
+20261128.135551	76	Bayesian Optimization END
+20261128.135552	85.6	Final Training housekeeping
+20261128.135552	85.6	Final Training semillas
+20261128.135552	85.6	Final Training START
+20261128.152550	87.3	Final Training  iter= 1
+20261128.165535	87.3	Final Training  iter= 2
+20261128.182530	87.3	Final Training  iter= 3
+20261128.195619	87.3	Final Training  iter= 4
+20261128.212644	87.2	Final Training  iter= 5
+20261128.225526	87.2	Final Training  iter= 6
+20261129.002402	87.2	Final Training  iter= 7
+20261129.040211	109.4	Dataset lectura
+20261129.040221	108	Data Quality
+20261129.040221	108	Feature Engineering Historico START
+20261129.040324	98.8	Feature Engineering Historico END
+20261129.040336	84.7	Pesos por tasa de bajas
+20261129.040344	77.8	Training meses
+20261129.040345	77.8	Bayesian Optimization REUTILIZADA
+20261129.040345	84.8	Final Training housekeeping
+20261129.040345	84.9	Final Training semillas
+20261129.040345	84.9	Final Training START
+20261129.053243	88.2	Final Training  iter= 1
+20261129.070054	88.2	Final Training  iter= 2
+20261129.082936	88.1	Final Training  iter= 3
+20261129.095817	88.1	Final Training  iter= 4
+20261129.112607	88.1	Final Training  iter= 5
+20261129.125347	88.1	Final Training  iter= 6
+20261129.142141	88	Final Training  iter= 7
+20261129.154949	88.1	Final Training  iter= 8
+20261129.171748	88.1	Final Training  iter= 9

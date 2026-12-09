@@ -1,0 +1,33 @@
+fecha	memLibre	mensaje
+20261128.230410	45.3	Dataset lectura
+20261128.230422	44	Data Quality
+20261128.230422	44	Feature Engineering Historico START
+20261128.230538	35.1	Feature Engineering Historico END
+20261128.230604	19	Training meses
+20261128.230604	19	Bayesian Optimization REUTILIZADA
+20261128.230604	23.5	Final Training housekeeping
+20261128.230604	23.5	Final Training semillas
+20261128.230604	23.5	Final Training START
+20261129.010011	45.3	Dataset lectura
+20261129.010024	44.9	Data Quality
+20261129.010024	44.9	Feature Engineering Historico START
+20261129.010138	34.1	Feature Engineering Historico END
+20261129.010209	17.7	Training meses
+20261129.010209	17.7	Bayesian Optimization REUTILIZADA
+20261129.010210	22	Final Training housekeeping
+20261129.010210	22	Final Training semillas
+20261129.010210	22	Final Training START
+20261129.010216	22.1	Final Training CHECKPOINT reutilizado iter= 1
+20261129.024953	25.4	Final Training  iter= 2
+20261129.043707	25.4	Final Training  iter= 3
+20261129.064159	23.9	Final Training  iter= 4
+20261129.082916	23.5	Final Training  iter= 5
+20261129.101646	23.6	Final Training  iter= 6
+20261129.120338	23.6	Final Training  iter= 7
+20261129.135029	23.5	Final Training  iter= 8
+20261129.153730	23.6	Final Training  iter= 9
+20261129.172445	23.5	Final Training  iter= 10
+20261129.172446	23.5	Final Training END
+20261129.172446	23.5	Final Training Resultados Reportar
+20261129.172446	23.5	Final Training Resultados Cortes
+20261129.172446	23.5	Fin

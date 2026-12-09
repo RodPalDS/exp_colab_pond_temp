@@ -1,0 +1,2 @@
+columnas,auc_validacion_BO,auc_202106,num_iterations,num_leaves,min_sum_hessian_in_leaf,ganancia_maxima,envios_en_el_maximo,experimento,etapa,k_tasa
+762,0.952204859524879,0.929661775320623,3329,1856,0.0868585563481096,492385824.175824,11636,tasa,proporcional,1

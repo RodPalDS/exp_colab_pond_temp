@@ -1,0 +1,90 @@
+--- BF_NUEVO.R
++++ EXP_571369/BF_EXP.R
+@@ -1,4 +1,6 @@
+-# BF_NUEVO.R -- mismo codigo que BF_nuevo.ipynb (celdas de codigo en el mismo orden), para correr con Rscript.
++# BF_EXP.R -- ponderacion exponencial, derivado directamente de BF_LINEAL.R de Rodrigo.
++# Unico cambio de metodo: pesos por mes en el entrenamiento (busqueda y modelos finales); ver bloques [EXPERIMENTO].
++# Base: mismo codigo que BF_nuevo.ipynb (celdas de codigo en el mismo orden), para correr con Rscript.
+ # Cambios respecto de la notebook, solo operativos:
+ #   1) mirror de CRAN (fuera de Jupyter hace falta para instalar paquetes)
+ #   2) el config se lee del archivo indicado en la variable de entorno BFN_CONFIG (cada corrida usa el suyo)
+@@ -80,6 +82,7 @@
+ 
+ #### ---- celda 6 ----
+ notificar <- function( mensaje ) {
++  if (is.null(PARAM$notify) || !nzchar(PARAM$notify)) return(invisible(NULL))
+   system( paste0( "curl -d ", '"', mensaje, '"', " ",  PARAM$notify ), intern=TRUE )
+ }
+ 
+@@ -146,7 +149,7 @@
+ 
+ #### ---- celda 12 ----
+ # Leer el archivo de configuración.
+-config <- yaml::read_yaml(Sys.getenv("BFN_CONFIG", "config_nuevo.yaml"),  eval.expr = TRUE)
++config <- yaml::read_yaml(Sys.getenv("BFN_CONFIG", "config_exp.yaml"),  eval.expr = TRUE)
+ 
+ #### ---- celda 13 ----
+ PARAM <- list()
+@@ -172,6 +175,24 @@
+ PARAM$future <-  config$training$future
+ PARAM$cortes <- config$training$cortes 
+ PARAM$trainingstrategy$undersampling <- config$training$undersampling
++
++# [EXPERIMENTO] ponderacion temporal
++PARAM$ponderacion <- config$ponderacion
++stopifnot(!is.null(PARAM$ponderacion), PARAM$ponderacion$tipo %in% c("ninguna", "exponencial"))
++cat("Ponderacion:", PARAM$ponderacion$tipo, "| peso del mes mas antiguo:", PARAM$ponderacion$peso_min,
++    "| del mas reciente:", PARAM$ponderacion$peso_max, "\n")
++
++# Peso de cada fila segun su mes. Los meses de entrenamiento se ordenan del mas antiguo (posicion 0)
++# al mas reciente (posicion 1); curva exponencial. Extremos relativos 1 y 5.
++# Despues se reescala para que el promedio sobre las filas recibidas sea 1 (misma "cantidad de datos" que el baseline).
++calcular_pesos <- function(meses_fila, meses_train = PARAM$train) {
++  meses_train <- sort(unique(as.integer(unlist(meses_train))))
++  if (PARAM$ponderacion$tipo == "ninguna") return(rep(1, length(meses_fila)))
++  posicion <- (match(meses_fila, meses_train) - 1) / (length(meses_train) - 1)
++  stopifnot(!anyNA(posicion))
++  w <- PARAM$ponderacion$peso_min * (PARAM$ponderacion$peso_max / PARAM$ponderacion$peso_min)^posicion
++  w / mean(w)
++}
+ 
+ # diapositiva: ksemillerio 1, repe 1, iteraciones 10
+ PARAM$hyperparametertuning$kmaldicion <- config$bayesian$kmaldicion      # se va a quedar con el menor
+@@ -612,9 +633,18 @@
+ #### ---- celda 47 ----
+ # dejo los datos de training en el formato que necesita LightGBM
+ 
++# [EXPERIMENTO] pesos de las filas de entrenamiento de la busqueda (despues del undersampling).
++# La validacion (fold 2) NO lleva pesos: se mide igual que en el baseline.
++pesos_bo <- calcular_pesos(dataset_train[training == 1L, foto_mes])
++tb_pesos_bo <- data.table(foto_mes = dataset_train[training == 1L, foto_mes], peso = pesos_bo)[
++  , list(filas = .N, peso = round(mean(peso), 4)), by = foto_mes][order(foto_mes)]
++fwrite(tb_pesos_bo, "pesos_por_mes_busqueda.csv")
++cat("Pesos de la busqueda (promedio", round(mean(pesos_bo), 4), "):\n"); print(tb_pesos_bo)
++
+ dtrain <- lgb.Dataset(
+   data = data.matrix(dataset_train[training == 1L, campos_buenos, with = FALSE]),
+   label = dataset_train[training == 1L, clase01],
++  weight = pesos_bo,
+   free_raw_data = FALSE
+ )
+ 
+@@ -734,9 +764,17 @@
+   azar <= PARAM$trainingstrategy$undersampling | clase_ternaria %in% c("BAJA+1", "BAJA+2")
+ ]
+ 
++# [EXPERIMENTO] pesos de las filas del entrenamiento final (despues del undersampling)
++pesos_final <- calcular_pesos(dataset_train_sample[, foto_mes], PARAM$train_final)
++tb_pesos_final <- data.table(foto_mes = dataset_train_sample[, foto_mes], peso = pesos_final)[
++  , list(filas = .N, peso = round(mean(peso), 4)), by = foto_mes][order(foto_mes)]
++fwrite(tb_pesos_final, "pesos_por_mes_final.csv")
++cat("Pesos del entrenamiento final (promedio", round(mean(pesos_final), 4), "):\n"); print(tb_pesos_final)
++
+ dtrain_final <- lgb.Dataset(
+   data= data.matrix(dataset_train_sample[, campos_buenos, with = FALSE]),
+-  label= dataset_train_sample[, clase01]
++  label= dataset_train_sample[, clase01],
++  weight= pesos_final
+ )
+ 
+ 

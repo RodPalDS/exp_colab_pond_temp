@@ -1,0 +1,9 @@
+Inicio 2026-11-26T16:03:10+00:00 | maquina log-05 | semillas 102481
+BF_LOG.R: OK
+config_log.yaml: OK
+VALIDACION LOGARITMICA OK: curva correcta, pesos 5:1, promedio 1, RNG intacto
+Dependencias y configuracion OK
+Descomprimiendo dataset...
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       248G  156G   92G  63% /
+Iniciando LOG_102481 2026-11-26T16:03:33+00:00

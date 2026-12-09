@@ -1,0 +1,2 @@
+columnas,auc_validacion_BO,auc_202106,num_iterations,num_leaves,min_sum_hessian_in_leaf,ganancia_maxima,envios_en_el_maximo,experimento,mes_corte,peso_nuevo
+762,0.952019930554147,0.930856477868059,3555,1859,0.0701498558646666,511019478.021978,11411,escalon,202010,0.16

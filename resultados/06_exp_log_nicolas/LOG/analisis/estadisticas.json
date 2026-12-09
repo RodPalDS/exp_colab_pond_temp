@@ -1,0 +1,16 @@
+{
+  "mean_gain_M": 490.8309368131868,
+  "sd_gain_M": 6.211528089816339,
+  "median_gain_M": 490.6133379120879,
+  "mean_delta_baseline_M": -3.29906318681318,
+  "delta_pct": -0.6676508584407301,
+  "wins_baseline": 1,
+  "wilcoxon_baseline_rounded_exploratory_p": 0.009765625,
+  "mean_fixed_12000_M": 488.7299999999999,
+  "mean_auc": 0.9298499599166863,
+  "sum_model_hours_logged": 157.9,
+  "clients": 164114,
+  "positive_reward_clients": 1098,
+  "delta_LOG_EXP_M": 3.0298791208791327,
+  "wilcoxon_LOG_EXP_p": 0.001953125
+}

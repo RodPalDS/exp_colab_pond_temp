@@ -1,0 +1,70 @@
+fecha	memLibre	mensaje
+20261130.135019	109.5	Dataset lectura
+20261130.135029	109.5	Data Quality
+20261130.135029	109.5	Feature Engineering Historico START
+20261130.135130	98.8	Feature Engineering Historico END
+20261130.135142	85	Pesos por escalon de regimen
+20261130.135149	78.3	Training meses
+20261130.135149	78.3	Bayesian Optimization semillas
+20261130.135153	78.3	dtrain creado
+20261130.135204	72.5	validate_matrix creada
+20261130.135204	72.5	Bayesian Optimization configured
+20261130.135204	72.5	Bayesian Optimization START
+20261130.140304	81	Bayesian Optimization  iter= 1
+20261130.143129	80.9	Bayesian Optimization  iter= 2
+20261130.151022	80.7	Bayesian Optimization  iter= 3
+20261130.153609	80.6	Bayesian Optimization  iter= 4
+20261130.160408	79.9	Bayesian Optimization  iter= 5
+20261130.163952	80.4	Bayesian Optimization  iter= 6
+20261130.173352	78.5	Bayesian Optimization  iter= 7
+20261130.182005	79.1	Bayesian Optimization  iter= 8
+20261130.193044	77.3	Bayesian Optimization  iter= 9
+20261130.202535	78	Bayesian Optimization  iter= 10
+20261130.204857	77.5	Bayesian Optimization  iter= 11
+20261130.220331	76.1	Bayesian Optimization  iter= 12
+20261130.220331	76.1	Bayesian Optimization END
+20261130.220333	86.1	Final Training housekeeping
+20261130.220333	86.1	Final Training semillas
+20261130.220333	86.1	Final Training START
+20261130.232729	52.3	Final Training  iter= 1
+20261201.005057	52.3	Final Training  iter= 2
+20261201.022301	52.2	Final Training  iter= 3
+20261201.035656	52.2	Final Training  iter= 4
+20261201.052921	52.2	Final Training  iter= 5
+20261201.065248	52.2	Final Training  iter= 6
+20261201.081625	52.2	Final Training  iter= 7
+20261202.043731	82.1	Dataset lectura
+20261202.043740	79.6	Data Quality
+20261202.043740	79.6	Feature Engineering Historico START
+20261202.043842	69	Feature Engineering Historico END
+20261202.043846	60.1	Pesos por escalon de regimen
+20261202.043852	53.1	Training meses
+20261202.043852	53.1	Bayesian Optimization REUTILIZADA
+20261202.043853	59.3	Final Training housekeeping
+20261202.043853	59.3	Final Training semillas
+20261202.043853	59.4	Final Training START
+20261202.050845	37.5	Final Training  iter= 1
+20261202.140212	82.3	Dataset lectura
+20261202.140224	80.3	Data Quality
+20261202.140224	80.3	Feature Engineering Historico START
+20261202.140332	69.4	Feature Engineering Historico END
+20261202.140336	60.1	Pesos por escalon de regimen
+20261202.140343	54.1	Training meses
+20261202.140343	54	Bayesian Optimization REUTILIZADA
+20261202.140343	60.3	Final Training housekeeping
+20261202.140344	60.3	Final Training semillas
+20261202.140344	60.3	Final Training START
+20261202.143718	37.8	Final Training  iter= 1
+20261202.151845	36.8	Final Training  iter= 2
+20261202.155146	35	Final Training  iter= 3
+20261202.163440	34.9	Final Training  iter= 4
+20261202.170948	34.9	Final Training  iter= 5
+20261202.175130	34.9	Final Training  iter= 6
+20261202.183227	34.9	Final Training  iter= 7
+20261202.191807	34.9	Final Training  iter= 8
+20261202.200419	34.9	Final Training  iter= 9
+20261202.204348	34.9	Final Training  iter= 10
+20261202.204349	34.9	Final Training END
+20261202.204349	34.9	Final Training Resultados Reportar
+20261202.204350	34.8	Final Training Resultados Cortes
+20261202.204350	34.8	Fin

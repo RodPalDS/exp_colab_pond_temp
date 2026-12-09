@@ -1,0 +1,439 @@
+
+Attaching package: ‘data.table’
+
+The following object is masked from ‘package:base’:
+
+    %notin%
+
+Loading required package: R.oo
+Loading required package: R.methodsS3
+R.methodsS3 v1.8.2 (2022-06-13 22:00:14 UTC) successfully loaded. See ?R.methodsS3 for help.
+R.oo v1.27.1 (2025-05-02 21:00:05 UTC) successfully loaded. See ?R.oo for help.
+
+Attaching package: ‘R.oo’
+
+The following object is masked from ‘package:R.methodsS3’:
+
+    throw
+
+The following objects are masked from ‘package:methods’:
+
+    getClasses, getMethods
+
+The following objects are masked from ‘package:base’:
+
+    attach, detach, load, save
+
+R.utils v2.13.0 (2025-02-24 21:20:02 UTC) successfully loaded. See ?R.utils for help.
+
+Attaching package: ‘R.utils’
+
+The following object is masked from ‘package:utils’:
+
+    timestamp
+
+The following objects are masked from ‘package:base’:
+
+    cat, commandArgs, getOption, isOpen, nullfile, parse, use, warnings
+
+
+Attaching package: ‘rlang’
+
+The following object is masked from ‘package:R.utils’:
+
+    env
+
+The following objects are masked from ‘package:R.oo’:
+
+    abort, ll
+
+The following object is masked from ‘package:data.table’:
+
+    :=
+
+Loading required package: paradox
+
+Attaching package: ‘mlr3’
+
+The following object is masked from ‘package:R.utils’:
+
+    resample
+
+Loading required package: mlr3tuning
+
+Attaching package: ‘DiceKriging’
+
+The following object is masked from ‘package:bbotk’:
+
+    branin
+
+Uso: /home/ds/expcolab/datasets/competencia_02.csv 
+Meses: 201901, 201902, 201903, 201904, 201905, 201906, 201907, 201908, 201909, 201910, 201911, 201912, 202001, 202002, 202003, 202004, 202005, 202006, 202007, 202008, 202009, 202010, 202011, 202012, 202101, 202102, 202103, 202104, 202105, 202106 | 4378500 filas x 155 columnas
+20261128.182647	112	Dataset lectura
+Variables pasadas a NA por mes: 95 
+    foto_mes                           variable  filas
+       <int>                             <char>  <int>
+ 1:   201904  ctarjeta_visa_debitos_automaticos 126116
+ 2:   201904 mttarjeta_visa_debitos_automaticos 126116
+ 3:   201905                      mrentabilidad 126763
+ 4:   201905               mrentabilidad_annual 126763
+ 5:   201905                        mcomisiones 126763
+ 6:   201905                    mactivos_margen 126763
+ 7:   201905                    mpasivos_margen 126763
+ 8:   201905                  ccomisiones_otras 126763
+ 9:   201905                  mcomisiones_otras 126763
+10:   201910                      mrentabilidad 135633
+11:   201910               mrentabilidad_annual 135633
+12:   201910                        mcomisiones 135633
+13:   201910                    mactivos_margen 135633
+14:   201910                    mpasivos_margen 135633
+15:   201910        ccajeros_propios_descuentos 135633
+16:   201910        mcajeros_propios_descuentos 135633
+17:   201910           ctarjeta_visa_descuentos 135633
+18:   201910           mtarjeta_visa_descuentos 135633
+19:   201910         ctarjeta_master_descuentos 135633
+20:   201910         mtarjeta_master_descuentos 135633
+21:   201910                  ccomisiones_otras 135633
+22:   201910                  mcomisiones_otras 135633
+23:   201910         chomebanking_transacciones 135633
+24:   202002        ccajeros_propios_descuentos 146184
+25:   202002        mcajeros_propios_descuentos 146184
+26:   202002           ctarjeta_visa_descuentos 146184
+27:   202002           mtarjeta_visa_descuentos 146184
+28:   202002         ctarjeta_master_descuentos 146184
+29:   202002         mtarjeta_master_descuentos 146184
+30:   202006                     active_quarter 152712
+31:   202006                           internet 152712
+32:   202006                      mrentabilidad 152712
+33:   202006               mrentabilidad_annual 152712
+34:   202006                        mcomisiones 152712
+35:   202006                    mactivos_margen 152712
+36:   202006                    mpasivos_margen 152712
+37:   202006                     mcuentas_saldo 152712
+38:   202006      ctarjeta_debito_transacciones 152712
+39:   202006                      mautoservicio 152712
+40:   202006        ctarjeta_visa_transacciones 152712
+41:   202006              mtarjeta_visa_consumo 152712
+42:   202006      ctarjeta_master_transacciones 152712
+43:   202006            mtarjeta_master_consumo 152712
+44:   202006        ccajeros_propios_descuentos 152712
+45:   202006        mcajeros_propios_descuentos 152712
+46:   202006           ctarjeta_visa_descuentos 152712
+47:   202006           mtarjeta_visa_descuentos 152712
+48:   202006         ctarjeta_master_descuentos 152712
+49:   202006         mtarjeta_master_descuentos 152712
+50:   202006                  ccomisiones_otras 152712
+51:   202006                  mcomisiones_otras 152712
+52:   202006           cextraccion_autoservicio 152712
+53:   202006           mextraccion_autoservicio 152712
+54:   202006               ccheques_depositados 152712
+55:   202006               mcheques_depositados 152712
+56:   202006                  ccheques_emitidos 152712
+57:   202006                  mcheques_emitidos 152712
+58:   202006    ccheques_depositados_rechazados 152712
+59:   202006    mcheques_depositados_rechazados 152712
+60:   202006       ccheques_emitidos_rechazados 152712
+61:   202006       mcheques_emitidos_rechazados 152712
+62:   202006                        tcallcenter 152712
+63:   202006          ccallcenter_transacciones 152712
+64:   202006                       thomebanking 152712
+65:   202006         chomebanking_transacciones 152712
+66:   202006               ccajas_transacciones 152712
+67:   202006                   ccajas_consultas 152712
+68:   202006                   ccajas_depositos 152712
+69:   202006                ccajas_extracciones 152712
+70:   202006                       ccajas_otras 152712
+71:   202006                           catm_trx 152712
+72:   202006                               matm 152712
+73:   202006                     catm_trx_other 152712
+74:   202006                         matm_other 152712
+75:   202006                        tmobile_app 152712
+76:   202006                    cmobile_app_trx 152712
+77:   202009        ccajeros_propios_descuentos 157519
+78:   202009        mcajeros_propios_descuentos 157519
+79:   202009           ctarjeta_visa_descuentos 157519
+80:   202009           mtarjeta_visa_descuentos 157519
+81:   202009         ctarjeta_master_descuentos 157519
+82:   202009         mtarjeta_master_descuentos 157519
+83:   202010        ccajeros_propios_descuentos 158941
+84:   202010        mcajeros_propios_descuentos 158941
+85:   202010           ctarjeta_visa_descuentos 158941
+86:   202010           mtarjeta_visa_descuentos 158941
+87:   202010         ctarjeta_master_descuentos 158941
+88:   202010         mtarjeta_master_descuentos 158941
+89:   202102        ccajeros_propios_descuentos 161919
+90:   202102        mcajeros_propios_descuentos 161919
+91:   202102           ctarjeta_visa_descuentos 161919
+92:   202102           mtarjeta_visa_descuentos 161919
+93:   202102         ctarjeta_master_descuentos 161919
+94:   202102         mtarjeta_master_descuentos 161919
+95:   202105                   ccajas_depositos 163768
+    foto_mes                           variable  filas
+       <int>                             <char>  <int>
+20261128.182658	108.3	Data Quality
+20261128.182658	108.3	Feature Engineering Historico START
+Lags y deltas para 152 variables
+Listo en 64 seg | 763 columnas
+20261128.182803	98.8	Feature Engineering Historico END
+[EXPERIMENTO TASA] etapa: proporcional | k = 1 
+    foto_mes clientes bajas tasa_pct peso_mes_norm
+       <int>    <int> <int>    <num>         <num>
+ 1:   201901   123916  1344    1.085         1.234
+ 2:   201902   125020  1396    1.117         1.271
+ 3:   201903   125622  1474    1.173         1.335
+ 4:   201904   126116  1351    1.071         1.219
+ 5:   201905   126763  1234    0.973         1.108
+ 6:   201906   128370  1254    0.977         1.112
+ 7:   201907   129853  1251    0.963         1.096
+ 8:   201908   131775  1202    0.912         1.038
+ 9:   201909   133419  1163    0.872         0.992
+10:   201910   135633  1253    0.924         1.051
+11:   201911   137523  1425    1.036         1.179
+12:   201912   139555  1399    1.002         1.141
+13:   202001   142929  1129    0.790         0.899
+14:   202002   146184   737    0.504         0.574
+15:   202003   148313   611    0.412         0.469
+16:   202004   148831   923    0.620         0.706
+17:   202005   150267  1093    0.727         0.828
+18:   202006   152712  1194    0.782         0.890
+19:   202007   154772  1156    0.747         0.850
+20:   202008   156234   980    0.627         0.714
+21:   202009   157519   966    0.613         0.698
+22:   202010   158941  1051    0.661         0.753
+23:   202011   160072  1196    0.747         0.850
+24:   202012   160834  1341    0.834         0.949
+25:   202101   161342  1514    0.938         1.068
+26:   202102   161919  1872    1.156         1.316
+27:   202103   162900  1979    1.215         1.383
+28:   202104   163284  2103    1.288         1.466
+    foto_mes clientes bajas tasa_pct peso_mes_norm
+       <int>    <int> <int>    <num>         <num>
+20261128.182816	84.4	Pesos por tasa de bajas
+Columnas para entrenar: 762 (la diapositiva dice 762)
+20261128.182824	83.3	Training meses
+Pruebas de corridas anteriores disponibles para reutilizar: 9 
+BO_log.txt anterior archivado como BO_log_20261128_182824.txt 
+20261128.182824	83.3	Bayesian Optimization semillas
+[EXPERIMENTO TASA] pesos_por_mes_busqueda.csv | promedio 1 | ESS 94.1 %
+    foto_mes filas   peso
+       <int> <int>  <num>
+ 1:   201901  9406 1.2288
+ 2:   201902  9638 1.2651
+ 3:   201903  9655 1.3294
+ 4:   201904  9705 1.2137
+ 5:   201905  9610 1.1029
+ 6:   201906  9730 1.1067
+ 7:   201907  9898 1.0915
+ 8:   201908  9918 1.0334
+ 9:   201909 10049 0.9876
+10:   201910 10320 1.0466
+11:   201911 10506 1.1740
+12:   201912 10572 1.1358
+13:   202001 10719 0.8949
+14:   202002 10562 0.5712
+15:   202003 10864 0.4667
+16:   202004 10954 0.7026
+17:   202005 11099 0.8241
+18:   202006 11384 0.8858
+19:   202007 11591 0.8462
+20:   202008 11442 0.7107
+21:   202009 11706 0.6948
+22:   202010 11759 0.7492
+23:   202011 12042 0.8465
+24:   202012 12095 0.9446
+25:   202101 12398 1.0631
+26:   202102 12474 1.3098
+27:   202103 12549 1.3764
+28:   202104 12798 1.4592
+    foto_mes filas   peso
+       <int> <int>  <num>
+20261128.182828	79.4	dtrain creado
+20261128.182840	79.7	validate_matrix creada
+20261128.182840	79.7	Bayesian Optimization configured
+20261128.182840	79.7	Bayesian Optimization START
+INFO  [18:28:40.616] [bbotk] Starting to optimize 3 parameter(s) with '<OptimizerMbo>' and '<TerminatorEvals> [n_evals=12, k=0]'
+INFO  [18:28:40.688] [bbotk] Evaluating 12 configuration(s)
+(reutilizada) 0.9481785 	
+20261128.182840	gbdt	binary	auc	FALSE	FALSE	TRUE	TRUE	TRUE	-100	-1	0	0	0	31	0	1	1	1	FALSE	1	0.1	50	0.5	FALSE	0	0	0.5	0.2	0.005	1715	559	0.0435713026628471	762	305443	1215187	1	1715	559	559	559	958685	1	1	0.948178513251209
+20261128.182840	79.7	Bayesian Optimization  iter= 1 (reutilizada)
+(reutilizada) 0.94887 	
+20261128.182841	gbdt	binary	auc	FALSE	FALSE	TRUE	TRUE	TRUE	-100	-1	0	0	0	31	0	1	1	1	FALSE	1	0.1	50	0.5	FALSE	0	0	0.5	0.2	0.005	3047	306	0.0403344414968255	762	305443	1215187	1	3047	306	306	306	932382	1	2	0.94887004122149
+20261128.182841	79.7	Bayesian Optimization  iter= 2 (reutilizada)
+(reutilizada) 0.9515664 	
+20261128.182841	gbdt	binary	auc	FALSE	FALSE	TRUE	TRUE	TRUE	-100	-1	0	0	0	31	0	1	1	1	FALSE	1	0.1	50	0.5	FALSE	0	0	0.5	0.2	0.005	2569	1967	0.071393046509772	762	305443	1215187	1	2569	1967	1967	1967	5053223	1	3	0.951566406087618
+20261128.182841	79.7	Bayesian Optimization  iter= 3 (reutilizada)
+(reutilizada) 0.9439907 	
+20261128.182841	gbdt	binary	auc	FALSE	FALSE	TRUE	TRUE	TRUE	-100	-1	0	0	0	31	0	1	1	1	FALSE	1	0.1	50	0.5	FALSE	0	0	0.5	0.2	0.005	1079	306	0.0708896391414958	762	305443	1215187	1	1079	306	306	306	330174	1	4	0.943990720367734
+20261128.182841	79.7	Bayesian Optimization  iter= 4 (reutilizada)
+(reutilizada) 0.9521076 	
+20261128.182841	gbdt	binary	auc	FALSE	FALSE	TRUE	TRUE	TRUE	-100	-1	0	0	0	31	0	1	1	1	FALSE	1	0.1	50	0.5	FALSE	0	0	0.5	0.2	0.005	3200	1454	0.0842167386807827	762	305443	1215187	1	3200	1454	1454	1454	4652800	1	5	0.95210757571386
+20261128.182841	79.7	Bayesian Optimization  iter= 5 (reutilizada)
+(reutilizada) 0.9486512 	
+20261128.182841	gbdt	binary	auc	FALSE	FALSE	TRUE	TRUE	TRUE	-100	-1	0	0	0	31	0	1	1	1	FALSE	1	0.1	50	0.5	FALSE	0	0	0.5	0.2	0.005	1787	722	0.0506027051816074	762	305443	1215187	1	1787	722	722	722	1290214	1	6	0.948651183828239
+20261128.182841	79.7	Bayesian Optimization  iter= 6 (reutilizada)
+(reutilizada) 0.9473183 	
+20261128.182841	gbdt	binary	auc	FALSE	FALSE	TRUE	TRUE	TRUE	-100	-1	0	0	0	31	0	1	1	1	FALSE	1	0.1	50	0.5	FALSE	0	0	0.5	0.2	0.005	1551	496	0.0194427815230374	762	305443	1215187	1	1551	496	496	496	769296	1	7	0.947318254072767
+20261128.182842	79.7	Bayesian Optimization  iter= 7 (reutilizada)
+(reutilizada) 0.9383078 	
+20261128.182842	gbdt	binary	auc	FALSE	FALSE	TRUE	TRUE	TRUE	-100	-1	0	0	0	31	0	1	1	1	FALSE	1	0.1	50	0.5	FALSE	0	0	0.5	0.2	0.005	247	1729	0.0376803657673444	762	305443	1215187	1	247	1729	1729	1729	427063	1	8	0.938307829496028
+20261128.182842	79.7	Bayesian Optimization  iter= 8 (reutilizada)
+(reutilizada) 0.9494686 	
+20261128.182842	gbdt	binary	auc	FALSE	FALSE	TRUE	TRUE	TRUE	-100	-1	0	0	0	31	0	1	1	1	FALSE	1	0.1	50	0.5	FALSE	0	0	0.5	0.2	0.005	2630	489	0.0670503757978196	762	305443	1215187	1	2630	489	489	489	1286070	1	9	0.949468647590567
+20261128.182842	79.7	Bayesian Optimization  iter= 9 (reutilizada)
+0.9512685 	
+20261128.192804	gbdt	binary	auc	FALSE	FALSE	TRUE	TRUE	TRUE	-100	-1	0	0	0	31	0	1	1	1	FALSE	1	0.1	50	0.5	FALSE	0	0	0.5	0.2	0.005	2554	1778	0.0862019727836979	762	305443	1215187	1	2554	1778	1778	1778	4541012	1	10	0.951268527134117
+20261128.192804	80.6	Bayesian Optimization  iter= 10
+0.9495731 	
+20261128.202413	gbdt	binary	auc	FALSE	FALSE	TRUE	TRUE	TRUE	-100	-1	0	0	0	31	0	1	1	1	FALSE	1	0.1	50	0.5	FALSE	0	0	0.5	0.2	0.005	4021	302	0.00739043467383306	762	305443	1215187	1	4021	302	302	302	1214342	1	11	0.949573093247042
+20261128.202413	80.9	Bayesian Optimization  iter= 11
+0.9523676 	
+20261128.213917	gbdt	binary	auc	FALSE	FALSE	TRUE	TRUE	TRUE	-100	-1	0	0	0	31	0	1	1	1	FALSE	1	0.1	50	0.5	FALSE	0	0	0.5	0.2	0.005	3273	1471	0.0767173913418307	762	305443	1215187	1	3273	1471	1471	1471	4814583	1	12	0.952367644506858
+20261128.213918	79.7	Bayesian Optimization  iter= 12
+INFO  [21:39:18.286] [bbotk] Result of batch 1:
+INFO  [21:39:18.288] [bbotk]  num_iterations num_leaves min_sum_hessian_in_leaf   metrica
+INFO  [21:39:18.288] [bbotk]            1715        559             0.043571303 0.9481785
+INFO  [21:39:18.288] [bbotk]            3047        306             0.040334441 0.9488700
+INFO  [21:39:18.288] [bbotk]            2569       1967             0.071393047 0.9515664
+INFO  [21:39:18.288] [bbotk]            1079        306             0.070889639 0.9439907
+INFO  [21:39:18.288] [bbotk]            3200       1454             0.084216739 0.9521076
+INFO  [21:39:18.288] [bbotk]            1787        722             0.050602705 0.9486512
+INFO  [21:39:18.288] [bbotk]            1551        496             0.019442782 0.9473183
+INFO  [21:39:18.288] [bbotk]             247       1729             0.037680366 0.9383078
+INFO  [21:39:18.288] [bbotk]            2630        489             0.067050376 0.9494686
+INFO  [21:39:18.288] [bbotk]            2554       1778             0.086201973 0.9512685
+INFO  [21:39:18.288] [bbotk]            4021        302             0.007390435 0.9495731
+INFO  [21:39:18.288] [bbotk]            3273       1471             0.076717391 0.9523676
+INFO  [21:39:18.809] [bbotk] Finished optimizing after 12 evaluation(s)
+INFO  [21:39:18.810] [bbotk] Result:
+INFO  [21:39:18.813] [bbotk]  num_iterations num_leaves min_sum_hessian_in_leaf  x_domain   metrica
+INFO  [21:39:18.813] [bbotk]           <int>      <int>                   <num>    <list>     <num>
+INFO  [21:39:18.813] [bbotk]            3273       1471              0.07671739 <list[3]> 0.9523676
+20261128.213918	79.7	Bayesian Optimization END
+Evaluaciones de la BO: 12 | esperadas: 12 
+[tiempo] bayesiana: 190.6 min
+   num_iterations num_leaves min_sum_hessian_in_leaf auc_validacion
+            <int>      <int>                   <num>          <num>
+1:           3273       1471              0.07671739      0.9523676
+20261128.213919	87.5	Final Training housekeeping
+20261128.213919	87.5	Final Training semillas
+20261128.213919	87.5	Final Training START
+[EXPERIMENTO TASA] pesos_por_mes_final.csv | promedio 1 | ESS 94.1 %
+    foto_mes filas   peso
+       <int> <int>  <num>
+ 1:   201901 13450 1.2287
+ 2:   201902 13729 1.2650
+ 3:   201903 13796 1.3293
+ 4:   201904 13827 1.2136
+ 5:   201905 13740 1.1028
+ 6:   201906 13882 1.1067
+ 7:   201907 14145 1.0914
+ 8:   201908 14282 1.0334
+ 9:   201909 14374 0.9875
+10:   201910 14753 1.0466
+11:   201911 14933 1.1739
+12:   201912 15168 1.1357
+13:   202001 15496 0.8949
+14:   202002 15136 0.5712
+15:   202003 15446 0.4667
+16:   202004 15671 0.7026
+17:   202005 15953 0.8240
+18:   202006 16249 0.8858
+19:   202007 16580 0.8462
+20:   202008 16432 0.7106
+21:   202009 16639 0.6948
+22:   202010 16692 0.7491
+23:   202011 17113 0.8465
+24:   202012 17363 0.9446
+25:   202101 17555 1.0631
+26:   202102 17909 1.3098
+27:   202103 18015 1.3763
+28:   202104 18239 1.4591
+    foto_mes filas   peso
+       <int> <int>  <num>
+Semilla 242797 lista en 77.42 min
+20261128.225648	53.6	Final Training  iter= 1
+Semilla 720617 lista en 79.33 min
+20261129.001609	53.6	Final Training  iter= 2
+Semilla 301057 lista en 90.67 min
+20261129.014649	52.4	Final Training  iter= 3
+Semilla 448703 lista en 89.98 min
+20261129.031649	52.4	Final Training  iter= 4
+Semilla 134873 lista en 91.7 min
+20261129.044831	52.4	Final Training  iter= 5
+Semilla 211801 lista en 97.19 min
+20261129.062546	52.4	Final Training  iter= 6
+Semilla 211933 lista en 87.88 min
+20261129.075340	52.4	Final Training  iter= 7
+Semilla 832969 lista en 89.68 min
+20261129.092322	52.4	Final Training  iter= 8
+Semilla 699617 lista en 96.63 min
+20261129.110000	52.4	Final Training  iter= 9
+Semilla 428297 lista en 86.53 min
+20261129.122632	52.4	Final Training  iter= 10
+[tiempo] produccion_semillerio: 887.2 min
+20261129.122634	52.4	Final Training END
+
+================ EXPERIMENTO TASA ( proporcional ): train 201901-202104, test 202106 ================
+Columnas para entrenar:         762 
+AUC en validacion (BO):         0.95237 
+AUC en 202106 (ensamble):       0.92942 (target BAJA+1 y BAJA+2)
+Mejores hiperparametros:        num_iterations = 3273 | num_leaves = 1471 | min_sum_hessian_in_leaf = 0.07672 
+GANANCIA MAXIMA SUAVE (ensamble):     482.978.516 
+CANTIDAD DE ENVIOS (maximo):    12742 
+Ganancia maxima por semilla:    media 486.612.500 | desvio 2.984.732 
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0100    159 100    143 100     16   2375    265                              0100    159 100    143 100     16   2371    265                              0100    159 100    143 100     16   2368    265                              0
+20261129.122634	52.4	Final Training Resultados Reportar
+    envios  ganancia ganancia_M es_el_maximo
+     <num>     <num>      <num>       <lgcl>
+ 1:   9000 465300000    465.300        FALSE
+ 2:   9500 466950000    466.950        FALSE
+ 3:  10000 470800000    470.800        FALSE
+ 4:  10500 464750000    464.750        FALSE
+ 5:  11000 478500000    478.500        FALSE
+ 6:  11500 483450000    483.450        FALSE
+ 7:  12000 479600000    479.600        FALSE
+ 8:  12500 484550000    484.550        FALSE
+ 9:  12742 481195000    481.195         TRUE
+10:  13000 481800000    481.800        FALSE
+11:  13500 481250000    481.250        FALSE
+12:  14000 485100000    485.100        FALSE
+13:  14500 479050000    479.050        FALSE
+14:  15000 475200000    475.200        FALSE
+
+Archivos guardados en /home/ds/buckets/b1/exp/colaborativos/TAS_655531 
+[tiempo] TOTAL: 1081.0 min
+                   etapa minutos
+                  <char>   <num>
+1:             bayesiana  190.65
+2: produccion_semillerio  887.23
+3:                 TOTAL 1080.97
+20261129.122635	52.4	Final Training Resultados Cortes
+Maximo del ensamble: 486.89 M | desvio medio por semilla: 4.12 M
+Cortes a menos de 1 desvio del maximo: 11500, 12500, 14000 
+
+    envios ensamble_M semilla_media_M semilla_sd_M semilla_min_M semilla_max_M
+     <num>      <num>           <num>        <num>         <num>         <num>
+ 1:   9000     465.30          464.97         4.95        458.70        475.20
+ 2:   9500     466.95          468.27         5.28        457.05        476.85
+ 3:  10000     470.80          469.15         5.27        460.90        476.30
+ 4:  10500     464.75          473.77         4.24        466.95        479.05
+ 5:  10600     470.80          473.44         4.19        466.40        478.50
+ 6:  11000     478.50          475.20         3.11        470.80        478.50
+ 7:  11500     483.45          478.39         4.12        471.35        484.55
+ 8:  12000     479.60          479.49         5.09        473.00        488.40
+ 9:  12500     484.55          480.48         4.70        474.65        487.85
+10:  13000     481.80          482.24         3.20        478.50        488.40
+11:  13500     481.25          481.58         3.74        476.85        487.85
+12:  14000     485.10          478.39         3.13        470.80        481.80
+13:  14500     479.05          476.08         2.75        470.25        479.05
+14:  15000     475.20          473.77         3.92        469.70        482.90
+20261129.122635	52.4	Fin
+Warning messages:
+1: In prettyNum(.Internal(format(x, trim, digits, nsmall, width, 3L,  :
+  'big.mark' and 'decimal.mark' are both '.', which could be confusing
+2: In prettyNum(.Internal(format(x, trim, digits, nsmall, width, 3L,  :
+  'big.mark' and 'decimal.mark' are both '.', which could be confusing
+3: In prettyNum(.Internal(format(x, trim, digits, nsmall, width, 3L,  :
+  'big.mark' and 'decimal.mark' are both '.', which could be confusing

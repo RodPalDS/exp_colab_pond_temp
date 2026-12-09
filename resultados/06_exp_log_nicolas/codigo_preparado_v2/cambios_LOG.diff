@@ -1,0 +1,48 @@
+--- BF_LINEAL.R
++++ BF_LOG.R
+@@ -1,4 +1,4 @@
+-# BF_LINEAL.R -- EXPERIMENTO 1 (recencia, ponderacion lineal) sobre BF_NUEVO.R.
++# BF_LOG.R -- ponderacion logaritmica, derivado directamente de BF_LINEAL.R de Rodrigo.
+ # Unico cambio de metodo: pesos por mes en el entrenamiento (busqueda y modelos finales); ver bloques [EXPERIMENTO].
+ # Base: mismo codigo que BF_nuevo.ipynb (celdas de codigo en el mismo orden), para correr con Rscript.
+ # Cambios respecto de la notebook, solo operativos:
+@@ -82,6 +82,7 @@
+ 
+ #### ---- celda 6 ----
+ notificar <- function( mensaje ) {
++  if (is.null(PARAM$notify) || !nzchar(PARAM$notify)) return(invisible(NULL))
+   system( paste0( "curl -d ", '"', mensaje, '"', " ",  PARAM$notify ), intern=TRUE )
+ }
+ 
+@@ -148,7 +149,7 @@
+ 
+ #### ---- celda 12 ----
+ # Leer el archivo de configuración.
+-config <- yaml::read_yaml(Sys.getenv("BFN_CONFIG", "config_nuevo.yaml"),  eval.expr = TRUE)
++config <- yaml::read_yaml(Sys.getenv("BFN_CONFIG", "config_log.yaml"),  eval.expr = TRUE)
+ 
+ #### ---- celda 13 ----
+ PARAM <- list()
+@@ -177,19 +178,19 @@
+ 
+ # [EXPERIMENTO] ponderacion temporal
+ PARAM$ponderacion <- config$ponderacion
+-stopifnot(!is.null(PARAM$ponderacion), PARAM$ponderacion$tipo %in% c("ninguna", "lineal"))
++stopifnot(!is.null(PARAM$ponderacion), PARAM$ponderacion$tipo %in% c("ninguna", "logaritmica"))
+ cat("Ponderacion:", PARAM$ponderacion$tipo, "| peso del mes mas antiguo:", PARAM$ponderacion$peso_min,
+     "| del mas reciente:", PARAM$ponderacion$peso_max, "\n")
+ 
+ # Peso de cada fila segun su mes. Los meses de entrenamiento se ordenan del mas antiguo (posicion 0)
+-# al mas reciente (posicion 1); lineal: peso = peso_min + (peso_max - peso_min) * posicion.
++# al mas reciente (posicion 1); curva logaritmica. Extremos relativos 1 y 5.
+ # Despues se reescala para que el promedio sobre las filas recibidas sea 1 (misma "cantidad de datos" que el baseline).
+ calcular_pesos <- function(meses_fila, meses_train = PARAM$train) {
+   meses_train <- sort(unique(as.integer(unlist(meses_train))))
+   if (PARAM$ponderacion$tipo == "ninguna") return(rep(1, length(meses_fila)))
+   posicion <- (match(meses_fila, meses_train) - 1) / (length(meses_train) - 1)
+   stopifnot(!anyNA(posicion))
+-  w <- PARAM$ponderacion$peso_min + (PARAM$ponderacion$peso_max - PARAM$ponderacion$peso_min) * posicion
++  w <- PARAM$ponderacion$peso_min + (PARAM$ponderacion$peso_max - PARAM$ponderacion$peso_min) * log1p(9 * posicion) / log(10)
+   w / mean(w)
+ }
+ 

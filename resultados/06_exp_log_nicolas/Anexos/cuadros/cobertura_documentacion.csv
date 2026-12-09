@@ -1,0 +1,14 @@
+Seccion,Estado,Alcance
+01 Hipótesis,Documentada,EXP/LOG; memoria separada
+02 Bibliografía,Documentada,Seis referencias y alcance
+03 Sesgos,Documentada,"Expectativas, controles y límites"
+04 Diseño,Documentado y respaldado,R y YAML originales por corrida
+05 Limitaciones,Documentadas,Un mes de test; baseline redondeado
+06 Resultados,EXP/LOG completos,20 curvas recalculadas y 200 modelos finales
+07 Discusión,Documentada,Conciliación de cifras con presentación
+08 Conclusiones,Documentadas,Conclusión restringida al diseño evaluado
+09 Futuro,Protocolo incluido,Memoria: solo piloto recibido
+10 Anexos,Incluidos,"Datos originales, curvas, código, diffs y reproducción"
+Baseline exacto,Pendiente de fuente,Se recibió tabla redondeada y código
+Lineal completo,Pendiente de fuente,No completar nueve/diez semillas por inferencia
+Escalón / tasas / placebo / ablaciones / EDA,Pendiente de fuente,Presentados por el compañero; no auditados aquí

@@ -1,0 +1,46 @@
+fecha	memLibre	mensaje
+20261128.072109	111.1	Dataset lectura
+20261128.072110	110.9	Data Quality
+20261128.072110	110.9	Feature Engineering Historico START
+20261128.072157	107	Feature Engineering Historico END
+20261128.183202	108.8	Dataset lectura
+20261128.183212	107.8	Data Quality
+20261128.183212	107.8	Feature Engineering Historico START
+20261128.183316	98.1	Feature Engineering Historico END
+20261128.183328	83.8	Pesos por tasa de bajas
+20261128.183336	82.6	Training meses
+20261128.183336	82.6	Bayesian Optimization semillas
+20261128.183340	78.6	dtrain creado
+20261128.183351	74.5	validate_matrix creada
+20261128.183352	74.5	Bayesian Optimization configured
+20261128.183352	74.5	Bayesian Optimization START
+20261128.184146	80.3	Bayesian Optimization  iter= 1
+20261128.191808	79.7	Bayesian Optimization  iter= 2
+20261128.204223	78.3	Bayesian Optimization  iter= 3
+20261128.220135	76.5	Bayesian Optimization  iter= 4
+20261128.230000	76.1	Bayesian Optimization  iter= 5
+20261128.233516	76.4	Bayesian Optimization  iter= 6
+20261128.234203	75.8	Bayesian Optimization  iter= 7
+20261129.005823	75.4	Bayesian Optimization  iter= 8
+20261129.021849	74.4	Bayesian Optimization  iter= 9
+20261129.025741	74.1	Bayesian Optimization  iter= 10
+20261129.040709	73	Bayesian Optimization  iter= 11
+20261129.045005	72.6	Bayesian Optimization  iter= 12
+20261129.045006	73	Bayesian Optimization END
+20261129.045007	83.3	Final Training housekeeping
+20261129.045007	83.3	Final Training semillas
+20261129.045007	83.3	Final Training START
+20261129.060454	85.1	Final Training  iter= 1
+20261129.071934	84.1	Final Training  iter= 2
+20261129.083404	84.2	Final Training  iter= 3
+20261129.094827	84.5	Final Training  iter= 4
+20261129.110256	84.5	Final Training  iter= 5
+20261129.121722	84.5	Final Training  iter= 6
+20261129.133212	83.3	Final Training  iter= 7
+20261129.144634	83.3	Final Training  iter= 8
+20261129.160047	83.3	Final Training  iter= 9
+20261129.171507	83.3	Final Training  iter= 10
+20261129.171508	83.3	Final Training END
+20261129.171508	83.3	Final Training Resultados Reportar
+20261129.171509	83.3	Final Training Resultados Cortes
+20261129.171509	83.3	Fin

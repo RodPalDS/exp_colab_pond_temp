@@ -1,0 +1,53 @@
+fecha	memLibre	mensaje
+20261128.072015	98.9	Dataset lectura
+20261128.072030	95.8	Data Quality
+20261128.072030	96.5	Feature Engineering Historico START
+20261128.072035	95.1	Dataset lectura
+20261128.072049	94.9	Data Quality
+20261128.072049	94.9	Feature Engineering Historico START
+20261128.072213	82.3	Feature Engineering Historico END
+20261128.072231	62.8	Pesos por tasa de bajas
+20261128.072233	61.4	Feature Engineering Historico END
+20261128.072242	48.9	Training meses
+20261128.072242	48.6	Bayesian Optimization semillas
+20261128.072247	39.7	dtrain creado
+20261128.072251	46.1	Pesos por tasa de bajas
+20261128.072302	30.7	Training meses
+20261128.072302	31.9	Bayesian Optimization semillas
+20261128.072302	35.1	validate_matrix creada
+20261128.072303	35.1	Bayesian Optimization configured
+20261128.072303	35.1	Bayesian Optimization START
+20261128.072307	35.4	dtrain creado
+20261128.072323	33	validate_matrix creada
+20261128.072324	33.1	Bayesian Optimization configured
+20261128.072324	33.1	Bayesian Optimization START
+20261128.075647	75.3	Bayesian Optimization  iter= 1
+20261128.082723	75.5	Bayesian Optimization  iter= 2
+20261128.084304	75.4	Bayesian Optimization  iter= 3
+20261128.085612	74.9	Bayesian Optimization  iter= 4
+20261128.101300	74.5	Bayesian Optimization  iter= 5
+20261128.110920	74.7	Bayesian Optimization  iter= 6
+20261128.112218	74.6	Bayesian Optimization  iter= 7
+20261128.121925	73.7	Bayesian Optimization  iter= 8
+20261128.134809	71.9	Bayesian Optimization  iter= 9
+20261128.144911	70.9	Bayesian Optimization  iter= 10
+20261128.160126	70	Bayesian Optimization  iter= 11
+20261128.161032	70.2	Bayesian Optimization  iter= 12
+20261128.161033	70.4	Bayesian Optimization END
+20261128.161034	80.4	Final Training housekeeping
+20261128.161034	80.4	Final Training semillas
+20261128.161034	80.4	Final Training START
+20261128.172947	82.2	Final Training  iter= 1
+20261128.184840	82.1	Final Training  iter= 2
+20261128.200803	82.1	Final Training  iter= 3
+20261128.212731	82.1	Final Training  iter= 4
+20261128.224822	82.2	Final Training  iter= 5
+20261129.000805	82.1	Final Training  iter= 6
+20261129.012736	82.1	Final Training  iter= 7
+20261129.024703	82.1	Final Training  iter= 8
+20261129.040711	82.1	Final Training  iter= 9
+20261129.052614	82.1	Final Training  iter= 10
+20261129.052616	82.1	Final Training END
+20261129.052616	82.1	Final Training Resultados Reportar
+20261129.052617	82.1	Final Training Resultados Cortes
+20261129.052617	82.1	Fin
